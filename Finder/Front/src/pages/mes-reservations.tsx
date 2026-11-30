@@ -2,10 +2,21 @@ import { useEffect, useState } from 'react';
 import { API } from '../config';
 import { jeton } from '../auth';
 
+interface Reservation {
+  id: number;
+  chambreId: number;
+  chambre?: {
+    numero?: string | number;
+  };
+  dateArrivee: string;
+  dateDepart: string;
+  statut?: string;
+}
+
 export default function Mesreservations() {
-  const [reservations, setReservations] = useState([]);
+  const [reservations, setReservations] = useState<Reservation[]>([]);
   const [chargement, setChargement] = useState(true);
-  const [erreur, setErreur] = useState(null);
+  const [erreur, setErreur] = useState<string | null>(null);
   const [version, setVersion] = useState(0);
 
   useEffect(() => {
@@ -18,7 +29,7 @@ export default function Mesreservations() {
         if (!r.ok) throw new Error("Erreur lors de la récupération des réservations");
         return r.json();
       })
-      .then((data) => { if (!annule) {
+      .then((data: Reservation[]) => { if (!annule) {
         setReservations(data);
         setChargement(false);
       }
@@ -34,7 +45,7 @@ export default function Mesreservations() {
   }, [version]);
   const recharger = () => { setChargement(true); setErreur(null); setVersion(v => v + 1); };
 
-  async function annuler(id) {
+  async function annuler(id: number) {
     try {
     const reponse = await fetch(`${API}/reservations/${id}`, { method: 'DELETE',
     headers: { Authorization: `Bearer ${jeton()}` } });

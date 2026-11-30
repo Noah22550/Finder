@@ -1,16 +1,17 @@
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { API } from '../config';
 import { setJeton } from '../auth';
+import type { Chambre, Hotel } from '../types'
 
-export default function Connexion({ onConnexion }) {
+export default function Connexion({ onConnexion }: ConnexionProps) {
   const [email, setEmail] = useState('');
   const [motDePasse, setMotDePasse] = useState('');
-  const [erreur, setErreur] = useState(null);
+  const [erreur, setErreur] = useState<string | null>(null);
   
   const navigate = useNavigate();
 
-  async function seConnecter(e) {
+  async function seConnecter(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setErreur(null);
 
@@ -25,7 +26,7 @@ export default function Connexion({ onConnexion }) {
         throw new Error('Identifiants invalides');
       }
 
-    const { token } = await reponse.json();
+    const { token }: { token: string } = await reponse.json();
     setJeton(token);
     onConnexion();
     navigate('/recherche');

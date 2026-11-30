@@ -1,4 +1,11 @@
-export default function ListeChambres({ chambres, onChoix }) {
+import type { Chambre } from '../types'
+
+interface ListeChambresProps {
+  chambres: Chambre[];
+  onChoix: (chambre: Chambre) => void;
+}
+
+export default function ListeChambres({ chambres, onChoix }: ListeChambresProps) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
       {chambres.map((c) => (
@@ -12,7 +19,7 @@ export default function ListeChambres({ chambres, onChoix }) {
             {c.categorie} · {c.capacite} pers.
           </p>
           <p className="font-semibold text-sky-700 mt-1">
-            {c.prix_nuit } €
+            {c.prix_nuit} €
           </p>
         </div>
       ))}

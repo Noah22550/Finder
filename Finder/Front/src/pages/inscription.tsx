@@ -1,17 +1,17 @@
-import { useState } from 'react';
+import { useState, type ChangeEvent, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { API } from '../config';;
 
 export default function Inscription() {
   const [criteres, setCriteres] = useState({ email: '', motDePasse: '', nom: '', prenom: '' });
-  const [erreur, setErreur] = useState(null);
+  const [erreur, setErreur] = useState<string | null>(null);
   const [succes, setSucces] = useState(false);
 
-  function changer(e) {
+  function changer(e: ChangeEvent<HTMLInputElement>) {
     setCriteres({ ...criteres, [e.target.name]: e.target.value });
   }
 
-  async function inscription(e) {
+  async function inscription(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setErreur(null);
     if (criteres.motDePasse.length < 6) {

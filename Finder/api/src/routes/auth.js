@@ -105,7 +105,6 @@ router.post('/login',validerCorps(schemaConnexion), async (req, res) => {
         process.env.JWT_SECRET, 
         { expiresIn: '24h' }
     );
-    
     res.json({ token });
 });
 

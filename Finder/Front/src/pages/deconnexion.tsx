@@ -3,7 +3,11 @@ import { useNavigate } from 'react-router-dom';
 import { API } from '../config';
 import { jeton, setJeton } from '../auth';
 
-export default function Deconnexion({ onDeconnexion }) {
+interface DeconnexionProps {
+  onDeconnexion: () => void;
+}
+
+export default function Deconnexion({ onDeconnexion }: DeconnexionProps) {
   const navigate = useNavigate();
 
   async function seDeconnecter() {
