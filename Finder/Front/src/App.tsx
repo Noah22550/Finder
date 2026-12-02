@@ -9,6 +9,8 @@ import Mesreservations from './pages/mes-reservations';
 import Accueil from './pages/accueil';
 import RouteProtegee from './RouteProtegee';
 import Deconnexion from './pages/deconnexion';
+import InfosCompte from './pages/infosCompte';
+
 
 export default function App() {
   const [connecte, setConnecte] = useState(Boolean(jeton()));
@@ -29,7 +31,12 @@ export default function App() {
               <Link to="/mes-reservations">Voir mes réservations</Link>
 
               {connecte ? (
-                <Deconnexion onDeconnexion={() => setConnecte(false)} />
+                <>
+                  <Link to="/infosCompte" className="hover:text-sky-600 transition">
+                    Compte
+                  </Link>
+                  <Deconnexion onDeconnexion={() => setConnecte(false)} />
+                </>
               ) : (
                 <Link to="/connexion" className="hover:text-sky-600 transition">
                   Connexion
@@ -55,6 +62,10 @@ export default function App() {
             element={<RouteProtegee><Mesreservations /></RouteProtegee>}
           />
           <Route path="*" element={<Accueil />} />
+          <Route
+              path="/infosCompte"
+              element={<RouteProtegee><InfosCompte /></RouteProtegee>}
+            />
         </Routes>
       </BrowserRouter>
     </div>
