@@ -101,11 +101,12 @@ router.post('/login',validerCorps(schemaConnexion), async (req, res) => {
     }
 
     const token = jwt.sign(
-        { id: compte.id, role: compte.role, hotelId: compte.hotelId },
+        { id: compte.id, role: compte.role, nom: compte.nom,prenom: compte.prenom, hotelId: compte.hotelId },
         process.env.JWT_SECRET, 
         { expiresIn: '24h' }
     );
-    res.json({ token });
+    const identifiants =  { nom: compte.nom, prenom: compte.prenom}
+    res.json({ token, identifiants});
 });
 
 /**

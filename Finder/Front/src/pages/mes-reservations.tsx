@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { API } from '../config';
 import { jeton } from '../auth';
+import ListeChambres from "../composants/ListeChambres"
 
 interface Reservation {
   id: number;
   chambreId: number;
-  chambre?: {
+  Chambres?: {
     numero?: string | number;
   };
   dateArrivee: string;
@@ -82,7 +83,7 @@ export default function Mesreservations() {
               className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
               <div>
                 <h3 className="text-lg font-bold text-sky-800">
-                  Chambre n° {resa.chambre?.numero || resa.chambreId}
+                  Chambre n° {resa.Chambres?.numero ?? resa.chambreId}
                 </h3>
                 <p className="text-sm text-gray-600 mt-1">
                   Du <span className="font-medium text-gray-800">{new Date(resa.dateArrivee).toLocaleDateString('fr-FR')}</span> au <span className="font-medium text-gray-800">{new Date(resa.dateDepart).toLocaleDateString('fr-FR')}</span>

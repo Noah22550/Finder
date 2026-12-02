@@ -2,7 +2,10 @@ import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { API } from '../config';
 import { setJeton } from '../auth';
-import type { Chambre, Hotel } from '../types'
+
+interface ConnexionProps {
+  onConnexion: () => void;
+}
 
 export default function Connexion({ onConnexion }: ConnexionProps) {
   const [email, setEmail] = useState('');

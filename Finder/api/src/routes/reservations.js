@@ -36,7 +36,8 @@ function transitionValide(statutActuel, statutVoulu) {
 router.get('/mine', authentifier, exigeRole('voyageur'), async (req, res) => {
         const reservations = await prisma.reservations.findMany({
             where: { voyageurId: req.utilisateur.id },
-            orderBy: { dateArrivee: 'asc' }
+            orderBy: { dateArrivee: 'asc' },
+            include: {Chambres: {select: {numero: true}}}
         });
         if(reservations.length === 0){
             return res.status(404).json({error: 'Aucune réservation trouvée pour cet utilisateur'});

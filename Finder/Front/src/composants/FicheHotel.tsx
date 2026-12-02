@@ -1,4 +1,4 @@
-import type { Chambre, Hotel } from '../types'
+import type { Hotel } from '../types'
 
 interface FicheHotelProps {
   hotel: Hotel | null;
