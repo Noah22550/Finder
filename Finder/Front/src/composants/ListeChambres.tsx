@@ -19,7 +19,7 @@ export default function ListeChambres({ chambres, onChoix }: ListeChambresProps)
             {c.categorie} · {c.capacite} pers.
           </p>
           <p className="font-semibold text-sky-700 mt-1">
-            {c.prix_nuit} €
+            {c.prixNuit} €
           </p>
         </div>
       ))}

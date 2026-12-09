@@ -12,7 +12,7 @@ export type Chambre = {
   numero: string;
   categorie: string;
   capacite: number;
-  prix_nuit: number;
+  prixNuit: number;
   description?: string | null;
   hotelId?: number;
   hotel?: Hotel | null;
