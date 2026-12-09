@@ -33,6 +33,7 @@ export default function Inscription() {
       setErreur("Impossible de créer le compte. Cet email est peut-être déjà utilisé.");
     }
   }
+  const INPUT = "w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-sky-500 text-sm"
   return (
     <div className="max-w-md mx-auto mt-12 px-4">
       <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8">
@@ -52,7 +53,7 @@ export default function Inscription() {
                 value={criteres.nom} 
                 onChange={changer} 
                 required 
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-sky-500 text-sm"
+                className={INPUT}
               />
             </div>
 
@@ -64,7 +65,7 @@ export default function Inscription() {
                 value={criteres.prenom} 
                 onChange={changer} 
                 required 
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-sky-500 text-sm"
+                className={INPUT}
               />
             </div>
 
@@ -76,7 +77,7 @@ export default function Inscription() {
                 value={criteres.email} 
                 onChange={changer} 
                 required 
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-sky-500 text-sm"
+                className={INPUT}
               />
             </div>
 
@@ -88,7 +89,7 @@ export default function Inscription() {
                 value={criteres.motDePasse} 
                 onChange={changer} 
                 required 
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-sky-500 text-sm"
+                className={INPUT}
               />
             </div>
 

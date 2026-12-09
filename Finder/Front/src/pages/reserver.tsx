@@ -1,6 +1,6 @@
 import { useState, useEffect, type ChangeEvent, type FormEvent } from 'react';
 import './recherche.css';
-import { useNavigate, useParams } from 'react-router-dom';
+import { data, useNavigate, useParams } from 'react-router-dom';
 import FicheChambre from '../composants/FicheChambre';
 import type { Chambre } from '../types';
 import { API } from '../config';
@@ -91,6 +91,7 @@ export default function Reserver() {
               type="date"
               name="dateArrivee"
               value={criteres.dateArrivee}
+              min={new Date().toLocaleDateString("sv-SE")}
               onChange={changer}
               required
               className={INPUT}
@@ -102,6 +103,7 @@ export default function Reserver() {
             <input
               type="date"
               name="dateDepart"
+              min={criteres.dateArrivee}
               value={criteres.dateDepart}
               onChange={changer}
               required
