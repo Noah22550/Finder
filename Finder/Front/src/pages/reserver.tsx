@@ -117,9 +117,15 @@ export default function Reserver() {
               value={criteres.nbPersonnes}
               onChange={changer}
               min="1"
+              max={chambre?.capacite}
               required
               className={INPUT}
             />
+            {chambre?.capacite && Number(criteres.nbPersonnes) > chambre.capacite && (
+              <span className="text-sm text-red-500">
+                Maximum {chambre.capacite} personnes pour cette chambre.
+              </span>
+            )}
           </label>
         </div>
 
