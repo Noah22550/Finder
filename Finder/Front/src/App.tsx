@@ -27,7 +27,7 @@ export default function App() {
             <div className="flex justify-between h-16 items-center">
               <Link to="/accueil">Accueil</Link>
               <Link to="/recherche">Rechercher</Link>
-              <Link to="/inscription">S'inscrire</Link>
+              
               <Link to="/mes-reservations">Voir mes réservations</Link>
 
               {connecte ? (
@@ -38,9 +38,12 @@ export default function App() {
                   <Deconnexion onDeconnexion={() => setConnecte(false)} />
                 </>
               ) : (
-                <Link to="/connexion" className="hover:text-sky-600 transition">
-                  Connexion
-                </Link>
+                <>
+                  <Link to="/connexion" className="hover:text-sky-600 transition">
+                    Connexion
+                  </Link>
+                  <Link to="/inscription">S'inscrire</Link>
+                </>
               )}
             </div>
           </div>
