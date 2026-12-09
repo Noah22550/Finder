@@ -11,9 +11,8 @@ export default function FicheCompte({ compte }: FicheCompteProps) {
   }
 
   return (
-    <article>
-      <h2> Bienvenue {compte.nom}, {compte.prenom}</h2>
-      <p>{compte.email}</p>
+    <article className="text-nowrap">
+      <h2 > Bienvenue {compte.nom}, {compte.prenom}</h2>
     </article>
   );
 }
